@@ -5,7 +5,7 @@ import { isValidTimeframe, type ScanTimeframe } from "@/lib/timeframe-config";
 import { generateDailyPicks } from "@/lib/daily-picks";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 600; // 10 min
+export const maxDuration = 300; // Vercel Hobby max
 
 /**
  * POST /api/scanner/full

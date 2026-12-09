@@ -1,0 +1,11 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next",
+  "env": {
+    "LITELLM_BASE_URL": "@litellm_base_url",
+    "LITELLM_API_KEY": "@litellm_api_key",
+    "LITELLM_MODEL": "@litellm_model",
+    "ALPHA_VANTAGE_API_KEY": "@alpha_vantage_api_key"
+  }
+}

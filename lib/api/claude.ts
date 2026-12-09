@@ -1,10 +1,16 @@
 import OpenAI from "openai";
 import type { AIAnalysisRequest, AIAnalysisResponse } from "@/lib/types";
 
-const client = new OpenAI({
-  baseURL: process.env.LITELLM_BASE_URL,
-  apiKey: process.env.LITELLM_API_KEY,
-});
+let _client: OpenAI | null = null;
+function getClient(): OpenAI {
+  if (!_client) {
+    _client = new OpenAI({
+      baseURL: process.env.LITELLM_BASE_URL,
+      apiKey: process.env.LITELLM_API_KEY ?? "not-configured",
+    });
+  }
+  return _client;
+}
 
 const model = process.env.LITELLM_MODEL ?? "anthropic--claude-4.6-opus";
 
@@ -283,7 +289,7 @@ Analysiere die Daten und gib deine Empfehlung als JSON. Begruende detailliert wa
 }
 
 export async function analyzeStock(req: AIAnalysisRequest): Promise<AIAnalysisResponse> {
-  const response = await client.chat.completions.create({
+  const response = await getClient().chat.completions.create({
     model,
     max_tokens: 4000,
     messages: [
@@ -299,7 +305,7 @@ export async function analyzeStock(req: AIAnalysisRequest): Promise<AIAnalysisRe
 }
 
 export async function* analyzeStockStream(req: AIAnalysisRequest): AsyncGenerator<string> {
-  const stream = await client.chat.completions.create({
+  const stream = await getClient().chat.completions.create({
     model,
     max_tokens: 4000,
     stream: true,
@@ -374,7 +380,7 @@ export async function analyzePickBatch(picks: PickSummary[]): Promise<Map<string
 
   const promises = picks.map(async (pick) => {
     try {
-      const response = await client.chat.completions.create({
+      const response = await getClient().chat.completions.create({
         model,
         max_tokens: 500,
         messages: [

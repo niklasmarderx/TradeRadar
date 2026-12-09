@@ -3,10 +3,26 @@ import { join } from "node:path";
 import { TradingData, Action, NewsItem, StockPageData, OHLCVPoint } from "./types";
 import { fetchOHLCV, fetchCompanyData, fetchCurrentPrice } from "./api/data-sources";
 
+const EMPTY_DATA: TradingData = {
+  updated: "",
+  market_phase: "neutral",
+  indices: [],
+  crypto: [],
+  actions: [],
+  news: [],
+  risks: [],
+  analysis: "",
+  disclaimer: "",
+};
+
 export async function loadTradingData(): Promise<TradingData> {
   const filePath = join(process.cwd(), "public", "trading-data.json");
-  const raw = await readFile(filePath, "utf-8");
-  return JSON.parse(raw) as TradingData;
+  try {
+    const raw = await readFile(filePath, "utf-8");
+    return JSON.parse(raw) as TradingData;
+  } catch {
+    return EMPTY_DATA;
+  }
 }
 
 export async function getActionByTicker(

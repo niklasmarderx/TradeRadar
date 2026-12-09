@@ -2,10 +2,16 @@ import OpenAI from "openai";
 import type { ResearchResult } from "@/lib/types";
 import { getCached, setCache, TTL } from "@/lib/cache";
 
-const client = new OpenAI({
-  baseURL: process.env.LITELLM_BASE_URL,
-  apiKey: process.env.LITELLM_API_KEY,
-});
+let _client: OpenAI | null = null;
+function getClient(): OpenAI {
+  if (!_client) {
+    _client = new OpenAI({
+      baseURL: process.env.LITELLM_BASE_URL,
+      apiKey: process.env.LITELLM_API_KEY ?? "not-configured",
+    });
+  }
+  return _client;
+}
 
 const RESEARCH_MODEL = "sonar-pro";
 
@@ -60,7 +66,7 @@ export async function researchStock(
   const cached = await getCached<ResearchResult>(cacheKey, TTL.YAHOO_OHLCV);
   if (cached) return cached;
 
-  const response = await client.chat.completions.create({
+  const response = await getClient().chat.completions.create({
     model: RESEARCH_MODEL,
     max_tokens: 2000,
     messages: [

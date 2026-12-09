@@ -2,7 +2,9 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { existsSync } from "node:fs";
 
-const CACHE_DIR = join(process.cwd(), ".cache");
+const CACHE_DIR = process.env.VERCEL
+  ? "/tmp/.cache"
+  : join(process.cwd(), ".cache");
 
 interface CacheEntry<T> {
   fetchedAt: string;
@@ -39,9 +41,13 @@ export async function getCached<T>(key: string, ttlMs: number): Promise<T | null
 }
 
 export async function setCache<T>(key: string, data: T): Promise<void> {
-  await ensureCacheDir();
-  const entry: CacheEntry<T> = { fetchedAt: new Date().toISOString(), data };
-  await writeFile(cacheFilePath(key), JSON.stringify(entry), "utf-8");
+  try {
+    await ensureCacheDir();
+    const entry: CacheEntry<T> = { fetchedAt: new Date().toISOString(), data };
+    await writeFile(cacheFilePath(key), JSON.stringify(entry), "utf-8");
+  } catch {
+    // Cache write failed (e.g. read-only filesystem) — silently ignore
+  }
 }
 
 /* ── Rate limiting ── */

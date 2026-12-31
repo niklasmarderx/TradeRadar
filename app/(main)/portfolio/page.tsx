@@ -68,18 +68,16 @@ export default function PortfolioPage() {
   }
 
   // Portfolio totals
-  let totalInvested = 0;
-  let totalCurrent = 0;
   const positionsWithPnL = positions.map((p) => {
     const livePrice = prices.get(p.ticker);
     const invested = p.avgPrice * p.shares;
     const current = livePrice ? livePrice * p.shares : invested;
     const pnl = current - invested;
     const pnlPct = invested > 0 ? (pnl / invested) * 100 : 0;
-    totalInvested += invested;
-    totalCurrent += current;
     return { ...p, livePrice, invested, current, pnl, pnlPct };
   });
+  const totalInvested = positionsWithPnL.reduce((sum, p) => sum + p.invested, 0);
+  const totalCurrent = positionsWithPnL.reduce((sum, p) => sum + p.current, 0);
 
   const totalPnl = totalCurrent - totalInvested;
   const totalPnlPct = totalInvested > 0 ? (totalPnl / totalInvested) * 100 : 0;

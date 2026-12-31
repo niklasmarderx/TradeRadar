@@ -49,3 +49,7 @@ next-env.d.ts
 
 # Daily picks log (contains live prices)
 /public/trading-data.json
+
+# macOS sidecar files (exFAT)
+._*
+.AppleDouble

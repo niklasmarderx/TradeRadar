@@ -2,6 +2,12 @@
 
 AI-powered stock analysis dashboard for retail investors. Technical analysis, AI picks, smart money tracking, screener, and performance tracking — all in one place.
 
+> **Disclaimer:** TradeRadar is a personal hobby project for learning and research.
+> Nothing it shows — including BUY/SELL/HOLD signals and AI-generated analyses — is
+> financial or investment advice. Data may be delayed, incomplete or wrong, and LLM
+> output can be confidently incorrect. Do your own research; you are solely
+> responsible for any trading decisions.
+
 ## Features
 
 - **Action Board** — BUY/SELL/HOLD recommendations with entry, target, stop-loss, and risk/reward ratio
@@ -59,3 +65,7 @@ Without API keys the scanner runs on Yahoo Finance data. AI analysis and extende
 # Add to crontab -e:
 0 9,12,15,18 * * 1-5 /path/to/TradeRadar/scripts/refresh-picks.sh
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE). Provided "as is", without warranty of any kind.
